@@ -1,0 +1,923 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Spin the Wheel | Your Brand</title>
+  <meta name="description" content="Register, spin the wheel and unlock a free reward when you attend the event." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+
+  <style>
+    :root{
+      --navy:#0b2341;
+      --navy-2:#12375f;
+      --cream:#f6f0e5;
+      --cream-2:#fffaf2;
+      --gold:#b18432;
+      --gold-2:#d4ad60;
+      --ink:#17263a;
+      --muted:#657286;
+      --line:#d9cbb1;
+      --white:#ffffff;
+      --success:#0f7a4d;
+      --error:#a62f2f;
+      --shadow:0 22px 70px rgba(15,34,57,.15);
+      --radius:26px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;overflow-x:hidden}
+    body{
+      margin:0;
+      overflow-x:hidden;
+      font-family:"DM Sans",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      color:var(--ink);
+      background:
+        radial-gradient(circle at 8% 5%, rgba(212,173,96,.20), transparent 24%),
+        radial-gradient(circle at 92% 18%, rgba(18,55,95,.12), transparent 24%),
+        var(--cream);
+      min-height:100vh;
+    }
+
+    body.modal-open{overflow:hidden}
+
+    .page{
+      width:min(1180px, calc(100% - 28px));
+      margin:0 auto;
+      padding:18px 0 48px;
+    }
+
+    .brandbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:18px;
+      padding:16px 18px;
+      margin-bottom:18px;
+      background:rgba(255,250,242,.88);
+      border:1px solid rgba(177,132,50,.24);
+      border-radius:22px;
+      box-shadow:0 10px 30px rgba(15,34,57,.08);
+      backdrop-filter:blur(12px);
+    }
+
+    .brand-logo{
+      height:48px;
+      width:auto;
+      display:block;
+      object-fit:contain;
+      object-position:left center;
+    }
+
+    .fair-pill{
+      border:1px solid rgba(177,132,50,.45);
+      color:var(--navy);
+      border-radius:999px;
+      padding:10px 14px;
+      font-size:13px;
+      font-weight:700;
+      text-align:center;
+      background:#fff;
+    }
+
+    .hero{
+      display:grid;
+      grid-template-columns:1.18fr .82fr;
+      gap:22px;
+      align-items:stretch;
+    }
+
+    .hero-copy,
+    .form-card,
+    .wheel-card,
+    .details-card{
+      background:rgba(255,250,242,.95);
+      border:1px solid rgba(11,35,65,.10);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+    }
+
+    .hero-copy{
+      padding:42px 42px 36px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .hero-copy:after{
+      content:"";
+      position:absolute;
+      width:240px;height:240px;
+      border-radius:50%;
+      right:-105px;top:-105px;
+      background:radial-gradient(circle, rgba(177,132,50,.25), transparent 68%);
+      pointer-events:none;
+    }
+
+    .eyebrow{
+      display:inline-flex;
+      padding:7px 13px;
+      border-radius:999px;
+      background:var(--navy);
+      color:#fff;
+      font-size:11px;
+      font-weight:800;
+      text-transform:uppercase;
+      letter-spacing:1px;
+      margin-bottom:16px;
+      max-width:100%;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+
+    h1,h2,h3,h4{
+      font-family:"Playfair Display",Georgia,serif;
+      margin:0;
+      color:var(--navy);
+    }
+
+    h1{
+      font-size:clamp(36px, 5.5vw, 68px);
+      line-height:.97;
+      letter-spacing:-1.4px;
+      max-width:770px;
+    }
+
+    .gold{
+      color:var(--gold);
+    }
+
+    .subhead{
+      margin:18px 0 0;
+      font-size:18px;
+      line-height:1.6;
+      max-width:720px;
+      color:#445064;
+    }
+
+    .event-strip{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:10px;
+      margin-top:26px;
+    }
+
+    .event-chip{
+      padding:13px 14px;
+      background:var(--navy);
+      color:#fff;
+      border-radius:16px;
+    }
+    .event-chip span{
+      display:block;
+      font-size:10px;
+      text-transform:uppercase;
+      letter-spacing:.75px;
+      opacity:.75;
+      margin-bottom:3px;
+    }
+    .event-chip strong{
+      font-size:13px;
+      line-height:1.35;
+    }
+
+    /* benefit cards grid */
+    .benefits-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px;
+      margin-top:22px;
+    }
+
+    .benefit-card{
+      background:var(--navy);
+      border-radius:16px;
+      padding:14px 13px;
+      display:flex;
+      flex-direction:column;
+      gap:5px;
+    }
+
+    .bc-icon{
+      font-size:20px;
+      line-height:1;
+      margin-bottom:2px;
+    }
+
+    .bc-label{
+      font-size:12px;
+      font-weight:800;
+      color:var(--gold-2);
+      line-height:1.2;
+    }
+
+    .bc-text{
+      font-size:11px;
+      color:rgba(255,255,255,.82);
+      line-height:1.45;
+    }
+
+    .form-card{
+      padding:28px;
+      align-self:stretch;
+    }
+
+    .form-card h2{
+      font-size:30px;
+      line-height:1.05;
+    }
+    .form-card .note{
+      margin:8px 0 22px;
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.5;
+    }
+
+    label{
+      display:block;
+      font-size:12px;
+      font-weight:800;
+      color:#314056;
+      margin:0 0 7px;
+      letter-spacing:.2px;
+    }
+
+    input,select{
+      width:100%;
+      border:1px solid #cfc4b0;
+      border-radius:13px;
+      background:#fff;
+      color:var(--ink);
+      padding:13px 13px;
+      outline:none;
+      font:inherit;
+      font-size:16px; /* must be ≥16px to prevent iOS auto-zoom */
+      transition:border-color .2s, box-shadow .2s;
+    }
+
+    input:focus,select:focus{
+      border-color:var(--gold);
+      box-shadow:0 0 0 4px rgba(177,132,50,.11);
+    }
+
+    .field{margin-bottom:14px}
+
+    .form-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+    }
+
+    .consent{
+      display:flex;
+      gap:9px;
+      align-items:flex-start;
+      margin:12px 0 16px;
+      font-size:12px;
+      color:#5d697b;
+      line-height:1.4;
+    }
+    .consent input{
+      width:auto;
+      min-width:18px;
+      min-height:18px;
+      margin-top:2px;
+      cursor:pointer;
+      accent-color:var(--navy);
+    }
+
+    .btn{
+      border:0;
+      cursor:pointer;
+      width:100%;
+      padding:14px 16px;
+      border-radius:14px;
+      font:inherit;
+      font-size:14px;
+      font-weight:800;
+      transition:transform .18s ease, opacity .18s ease, box-shadow .18s ease;
+    }
+    .btn:hover{transform:translateY(-1px)}
+    .btn:disabled{cursor:not-allowed;opacity:.55;transform:none}
+
+    .btn-primary{
+      background:var(--navy);
+      color:#fff;
+      box-shadow:0 12px 26px rgba(11,35,65,.18);
+    }
+
+    .status{
+      display:none;
+      margin:12px 0 0;
+      padding:11px 13px;
+      border-radius:12px;
+      font-size:12px;
+      line-height:1.45;
+    }
+    .status.show{display:block}
+    .status.error{background:#fff0f0;color:var(--error);border:1px solid #f0c4c4}
+    .status.success{background:#edf9f3;color:var(--success);border:1px solid #bfdfcf}
+    .status.info{background:#eef4fb;color:#1e527d;border:1px solid #c6d9ec}
+
+    .hidden{display:none!important}
+
+    .main-grid{
+      display:grid;
+      grid-template-columns:.86fr 1.14fr;
+      gap:22px;
+      margin-top:22px;
+    }
+
+    .wheel-card{
+      padding:30px;
+      min-height:580px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+    }
+
+    .wheel-card h2{
+      font-size:34px;
+      margin-bottom:7px;
+    }
+
+    .wheel-card p{
+      margin:0 0 22px;
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    .wheel-wrap{
+      position:relative;
+      width:min(440px, 86vw);
+      aspect-ratio:1/1;
+      display:grid;
+      place-items:center;
+      margin:5px auto 22px;
+    }
+
+    .pointer{
+      position:absolute;
+      top:-11px;
+      left:50%;
+      transform:translateX(-50%);
+      z-index:5;
+      width:0;height:0;
+      border-left:17px solid transparent;
+      border-right:17px solid transparent;
+      border-top:38px solid var(--gold);
+      filter:drop-shadow(0 7px 6px rgba(0,0,0,.20));
+    }
+
+    .wheel-ring{
+      position:absolute;
+      inset:0;
+      border-radius:50%;
+      padding:10px;
+      background:linear-gradient(135deg,var(--gold),#eed9ad,var(--gold));
+      box-shadow:0 24px 48px rgba(11,35,65,.18);
+    }
+
+    .wheel{
+      width:100%;
+      height:100%;
+      border-radius:50%;
+      position:relative;
+      overflow:hidden;
+      transform:rotate(0deg);
+      transition:transform 5.8s cubic-bezier(.12,.78,.15,1);
+      background:
+        conic-gradient(
+          from -30deg,
+          #0b2341 0deg 60deg,
+          #b18432 60deg 120deg,
+          #12375f 120deg 180deg,
+          #d4ad60 180deg 240deg,
+          #0b2341 240deg 300deg,
+          #8c6426 300deg 360deg
+        );
+      border:2px solid rgba(255,255,255,.82);
+    }
+
+    .wheel-label{
+      position:absolute;
+      left:50%;
+      top:50%;
+      width:42%;
+      height:42%;
+      transform-origin:0 0;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:8px;
+      font-size:14px;
+      line-height:1.16;
+      font-weight:800;
+      color:#fff;
+      text-align:center;
+      text-shadow:0 1px 2px rgba(0,0,0,.25);
+      pointer-events:none;
+    }
+
+    /* Label rotation derivation:
+     * transform-origin:0 0 is at the wheel centre (left:50%;top:50%).
+     * transform: rotate(θ) translate(8px,-50%) puts the text centre at
+     *   (96·cosθ, 96·sinθ) in screen coords.  Visual angle from top = atan2(cosθ,−sinθ).
+     * We need visual angle = i×60°, so θ = i×60° − 90°.
+     */
+    .wheel-label[data-i="0"]{transform:rotate(-90deg) translate(8px,-50%);}
+    .wheel-label[data-i="1"]{transform:rotate(-30deg) translate(8px,-50%);}
+    .wheel-label[data-i="2"]{transform:rotate(30deg) translate(8px,-50%);}
+    .wheel-label[data-i="3"]{transform:rotate(90deg) translate(8px,-50%);}
+    .wheel-label[data-i="4"]{transform:rotate(150deg) translate(8px,-50%);}
+    .wheel-label[data-i="5"]{transform:rotate(210deg) translate(8px,-50%);}
+
+    .hub{
+      position:absolute;
+      z-index:4;
+      width:92px;height:92px;border-radius:50%;
+      display:grid;
+      place-items:center;
+      text-align:center;
+      padding:12px;
+      background:var(--cream-2);
+      border:8px solid rgba(255,255,255,.65);
+      color:var(--navy);
+      font-weight:900;
+      font-size:12px;
+      line-height:1.08;
+      box-shadow:0 10px 20px rgba(11,35,65,.17);
+    }
+
+    .spin-meta{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      justify-content:center;
+      margin-bottom:10px;
+      color:#5d697b;
+      font-size:12px;
+      min-height:18px;
+    }
+
+    .spin-meta b{color:var(--navy)}
+
+    .details-card{
+      padding:30px;
+    }
+
+    .details-card h2{
+      font-size:34px;
+      margin-bottom:18px;
+    }
+
+    .detail-section{
+      padding:19px 0;
+      border-top:1px solid #e2d8c7;
+    }
+    .detail-section:first-of-type{border-top:0;padding-top:0}
+
+    .detail-section h3{
+      font-size:22px;
+      margin-bottom:8px;
+    }
+
+    .detail-section p,
+    .detail-section li{
+      color:#536074;
+      font-size:14px;
+      line-height:1.58;
+    }
+
+    .detail-section ul{
+      padding-left:19px;
+      margin:7px 0 0;
+    }
+
+    .rewards{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px;
+      margin-top:12px;
+    }
+
+    .reward-card{
+      border:1px solid #d8c8aa;
+      background:#fff;
+      border-radius:15px;
+      padding:12px 13px;
+      font-size:13px;
+      font-weight:800;
+      color:var(--navy);
+    }
+
+    .tnc{
+      margin-top:22px;
+      padding:16px 17px;
+      border-radius:16px;
+      background:#f8f0e4;
+      border:1px solid #e2cfad;
+    }
+
+    .tnc h4{
+      font-family:"DM Sans",sans-serif;
+      font-size:13px;
+      font-weight:900;
+      color:var(--navy);
+      margin-bottom:8px;
+    }
+
+    .tnc ul{
+      padding-left:18px;
+      margin:0;
+    }
+
+    .tnc li{
+      margin:6px 0;
+      font-size:11px;
+      line-height:1.5;
+      color:#626d7d;
+    }
+
+    footer{
+      margin-top:18px;
+      text-align:center;
+      color:#717b8a;
+      font-size:11px;
+      line-height:1.6;
+    }
+
+    footer strong{color:var(--navy)}
+
+    .modal{
+      position:fixed;
+      inset:0;
+      background:rgba(7,20,35,.62);
+      display:grid;
+      place-items:center;
+      padding:20px;
+      z-index:50;
+      backdrop-filter:blur(6px);
+    }
+
+    .modal-card{
+      width:min(520px,100%);
+      background:var(--cream-2);
+      border:1px solid rgba(255,255,255,.6);
+      border-radius:28px;
+      box-shadow:0 30px 80px rgba(0,0,0,.28);
+      padding:32px;
+      text-align:center;
+      animation:pop .3s ease-out;
+    }
+
+    @keyframes pop{
+      from{opacity:0;transform:translateY(12px) scale(.97)}
+      to{opacity:1;transform:translateY(0) scale(1)}
+    }
+
+    .confetti{
+      font-size:42px;
+      margin-bottom:4px;
+    }
+
+    .modal-card h2{
+      font-size:39px;
+      margin-bottom:7px;
+    }
+
+    .modal-reward{
+      margin:17px 0;
+      padding:17px;
+      border-radius:17px;
+      background:var(--navy);
+      color:#fff;
+      font-size:22px;
+      font-weight:900;
+      line-height:1.25;
+    }
+
+    .modal-card p{
+      margin:8px 0;
+      color:#5d697b;
+      font-size:13px;
+      line-height:1.55;
+    }
+
+    .modal-card .btn{
+      margin-top:12px;
+    }
+
+    .small-print{
+      font-size:10px!important;
+      color:#7d8795!important;
+      margin-top:13px!important;
+    }
+
+    @media (max-width: 960px){
+      .hero,.main-grid{grid-template-columns:1fr}
+      .form-card{order:2}
+      .hero-copy{order:1}
+    }
+
+    /* ── 640px: phones in landscape + small tablets ── */
+    @media (max-width: 640px){
+      .page{width:calc(100% - 16px);padding-top:8px}
+      .brandbar{padding:11px 14px}
+      .brand-logo{height:38px}
+      .fair-pill{display:none}
+      .eyebrow{font-size:10px;padding:6px 10px;letter-spacing:.8px}
+      .hero-copy,.form-card,.wheel-card,.details-card{border-radius:20px}
+      .hero-copy{padding:26px 20px}
+      .form-card,.wheel-card,.details-card{padding:20px}
+      .event-strip{grid-template-columns:1fr}
+      h1{font-size:34px;letter-spacing:-.8px;line-height:1.05}
+      .subhead{font-size:15px;margin-top:14px}
+      .form-card h2{font-size:24px}
+      .wheel-card h2,.details-card h2{font-size:24px}
+      .detail-section h3{font-size:17px}
+      .form-grid{grid-template-columns:1fr}
+      .benefits-grid{grid-template-columns:1fr}
+      .rewards{grid-template-columns:1fr}
+      .wheel-card{min-height:0;padding-top:24px;padding-bottom:24px}
+      .wheel-label{font-size:12px}
+      .hub{width:76px;height:76px;font-size:10px}
+      /* modal on small screens */
+      .modal-card{padding:24px 20px;border-radius:22px}
+      .modal-card h2{font-size:28px}
+      .modal-reward{font-size:17px;padding:13px}
+      /* event chips smaller */
+      .event-chip{padding:10px 12px}
+      .event-chip strong{font-size:12px}
+      .event-chip span{font-size:9px}
+    }
+
+    /* ── 430px: iPhone 14/15 Pro Max, Pixel 8 Pro ── */
+    @media (max-width: 430px){
+      h1{font-size:30px;letter-spacing:-.5px}
+      .subhead{font-size:14px}
+      .wheel-wrap{width:min(340px, 90vw)}
+      .wheel-label{font-size:11px}
+      .hub{width:68px;height:68px;font-size:9px}
+      .modal-card{padding:20px 16px}
+      .modal-card h2{font-size:24px}
+      .modal-reward{font-size:16px}
+      .btn{padding:15px 16px;font-size:15px}
+      .form-card h2,.wheel-card h2,.details-card h2{font-size:22px}
+      .detail-section h3{font-size:16px}
+    }
+
+    /* ── 375px: iPhone SE, older Android ── */
+    @media (max-width: 375px){
+      h1{font-size:27px;letter-spacing:-.3px}
+      .brand-logo{height:32px}
+      .form-card h2,.wheel-card h2,.details-card h2{font-size:20px}
+      .wheel-wrap{width:88vw}
+      .hub{width:60px;height:60px;font-size:8px}
+      .wheel-label{font-size:10px}
+      .modal-card h2{font-size:20px}
+      .modal-reward{font-size:14px}
+    }
+
+  </style>
+</head>
+
+<body>
+  <main class="page">
+    <header class="brandbar">
+      <div class="brand-logo" style="display:flex;align-items:center;font-weight:800;font-size:1.25rem">Your Brand</div>
+      <div class="fair-pill">YOUR CITY'S STUDY ABROAD FAIR</div>
+    </header>
+
+    <section class="hero">
+      <article class="hero-copy">
+        <div class="eyebrow">Special Fair Reward</div>
+        <h1>Spin the Wheel.<br><span class="gold">Get a Free Reward.</span></h1>
+        <p class="subhead">
+          Register for the Study Abroad Fair and get <strong>one spin</strong>
+          for a complimentary guidance reward. Your reward is unlocked when you attend the fair.
+        </p>
+
+        <div class="event-strip">
+          <div class="event-chip">
+            <span>Date</span>
+            <strong>Sunday, 1st March 2027</strong>
+          </div>
+          <div class="event-chip">
+            <span>Time</span>
+            <strong>10:30 AM – 4:30 PM</strong>
+          </div>
+          <div class="event-chip">
+            <span>Venue</span>
+            <strong>Your Venue, City</strong>
+          </div>
+        </div>
+
+        <div class="benefits-grid">
+          <div class="benefit-card">
+            <div class="bc-icon">🌍</div>
+            <div class="bc-label">45+ Universities</div>
+            <div class="bc-text">UK, Ireland, Germany, France, UAE, Malaysia &amp; more</div>
+          </div>
+          <div class="benefit-card">
+            <div class="bc-icon">🎯</div>
+            <div class="bc-label">Special Counselling Desk</div>
+            <div class="bc-text">USA, Canada, New Zealand &amp; Australia</div>
+          </div>
+          <div class="benefit-card">
+            <div class="bc-icon">💡</div>
+            <div class="bc-label">Expert Guidance</div>
+            <div class="bc-text">Course selection, admissions, scholarships, visa guidance &amp; on-the-spot counselling</div>
+          </div>
+          <div class="benefit-card">
+            <div class="bc-icon">📄</div>
+            <div class="bc-label">Bring Your Documents</div>
+            <div class="bc-text">Resume/CV, passport &amp; mark sheets — all semesters</div>
+          </div>
+        </div>
+      </article>
+
+      <section class="form-card" id="registration">
+        <h2>Register for your spin</h2>
+        <p class="note">
+          One registration gives you one spin credit. Enter accurate details so our counsellors can contact you about your reward.
+        </p>
+
+        <form id="leadForm">
+          <div class="field">
+            <label for="name">Full name</label>
+            <input id="name" name="name" autocomplete="name" required maxlength="120" placeholder="Your full name">
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" autocomplete="email" required maxlength="160" placeholder="you@example.com">
+            </div>
+            <div class="field">
+              <label for="phone">Phone number</label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" required maxlength="20" placeholder="10-digit mobile">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="study_level">Planning to study abroad for</label>
+            <select id="study_level" name="study_level" required>
+              <option value="">Select one</option>
+              <option>Bachelor's</option>
+              <option>Master's</option>
+              <option>PhD</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="intake">Planned intake</label>
+            <select id="intake" name="intake" required>
+              <option value="">Select one</option>
+              <option>2026 – Next available intake</option>
+              <option>Jan / Feb 2027</option>
+              <option>May / Jun 2027</option>
+              <option>Sep / Oct 2027</option>
+              <option>2028 or later</option>
+              <option>Not sure – need guidance</option>
+            </select>
+          </div>
+
+          <label class="consent">
+            <input id="consent" type="checkbox" required>
+            <span>I agree to the Terms & Conditions and to be contacted by Your Brand regarding this event and my reward.</span>
+          </label>
+
+          <button class="btn btn-primary" type="submit" id="registerBtn">Register & Get My Spin</button>
+          <div id="formStatus" class="status" role="status" aria-live="polite"></div>
+        </form>
+
+        <div id="registeredState" class="hidden">
+          <div class="status success show">
+            Registration complete. You have <strong>1 spin credit</strong>.
+          </div>
+          <p class="note" style="margin-top:12px">
+            Scroll down and spin the wheel. You cannot spin more than once from this registration.
+          </p>
+          <a class="btn btn-primary" href="#wheel" style="display:block;text-decoration:none">Go to the Wheel</a>
+        </div>
+      </section>
+    </section>
+
+    <section class="main-grid" id="wheel">
+      <section class="wheel-card">
+        <h2>Your free spin</h2>
+        <p id="wheelInstruction">Register above to unlock one spin.</p>
+
+        <div class="wheel-wrap">
+          <div class="pointer" aria-hidden="true"></div>
+          <div class="wheel-ring">
+            <div class="wheel" id="wheelElement" aria-label="Prize wheel">
+              <div class="wheel-label" data-i="0">FREE<br>SOP</div>
+              <div class="wheel-label" data-i="1">FREE<br>PROFILE EVALUATION</div>
+              <div class="wheel-label" data-i="2">FREE<br>UNIVERSITY SHORTLISTING</div>
+              <div class="wheel-label" data-i="3">FREE<br>IELTS COACHING</div>
+              <div class="wheel-label" data-i="4">FREE<br>SCHOLARSHIP GUIDANCE</div>
+              <div class="wheel-label" data-i="5">PRIORITY<br>COUNSELLING SLOT</div>
+            </div>
+          </div>
+          <div class="hub">SPIN<br>TO WIN</div>
+        </div>
+
+        <div class="spin-meta">Status: <b id="spinStatus">Not registered</b></div>
+        <button class="btn btn-primary" id="spinBtn" disabled>Spin the Wheel</button>
+        <div id="spinStatusBox" class="status" role="status" aria-live="polite"></div>
+      </section>
+
+      <aside class="details-card">
+        <h2>Fair details</h2>
+
+        <div class="detail-section">
+          <h3>Study Abroad Fair</h3>
+          <p>
+            Meet <strong>45+ universities</strong> from the UK, Ireland, Germany, France, UAE, Malaysia and more.
+          </p>
+        </div>
+
+        <div class="detail-section">
+          <h3>Event</h3>
+          <p>
+            <strong>1st March 2027 · Sunday</strong><br>
+            10:30 AM – 4:30 PM<br>
+            Your Venue, Street, City
+          </p>
+        </div>
+
+        <div class="detail-section">
+          <h3>Rewards on the wheel</h3>
+          <div class="rewards">
+            <div class="reward-card">FREE SOP Guidance</div>
+            <div class="reward-card">FREE Profile Evaluation</div>
+            <div class="reward-card">FREE University Shortlisting</div>
+            <div class="reward-card">FREE IELTS Coaching</div>
+            <div class="reward-card">FREE Scholarship Guidance</div>
+            <div class="reward-card">Priority Counselling Slot</div>
+          </div>
+        </div>
+
+        <div class="detail-section">
+          <h3>Special counselling desk</h3>
+          <p>Get dedicated guidance for <strong>USA, Canada, New Zealand and Australia</strong>.</p>
+        </div>
+
+        <div class="detail-section">
+          <h3>Bring these documents</h3>
+          <ul>
+            <li>Resume / CV</li>
+            <li>Passport</li>
+            <li>Mark sheets – all semesters</li>
+          </ul>
+        </div>
+
+        <div class="detail-section">
+          <h3>Register early</h3>
+          <p>
+            Walk in and get a surprise gift. Limited seats. For event registration, call or message
+            <strong>your phone number</strong>.
+          </p>
+        </div>
+
+        <div class="tnc">
+          <h4>Terms & Conditions</h4>
+          <ul>
+            <li>One spin per person per event registration.</li>
+            <li>Each participant receives one reward determined by the wheel.</li>
+            <li>Rewards are applicable only when the registered participant attends the event in person.</li>
+            <li>Rewards are guidance / counselling benefits and are not redeemable for cash or transferable to another person.</li>
+            <li>Final applicability may depend on the participant's academic profile, destination and programme requirements.</li>
+            <li>Your Brand may verify registration details and attendance before providing the reward.</li>
+            <li>By registering, you consent to being contacted by Your Brand regarding the event and your reward.</li>
+          </ul>
+        </div>
+      </aside>
+    </section>
+
+    <footer>
+      <strong>Your Brand</strong> · Study Abroad Fair · 1st March 2027
+    </footer>
+  </main>
+
+  <div class="modal hidden" id="rewardModal" role="dialog" aria-modal="true" aria-labelledby="rewardTitle">
+    <div class="modal-card">
+      <div class="confetti">★</div>
+      <h2 id="rewardTitle">Congratulations!</h2>
+      <div class="modal-reward" id="rewardText"></div>
+      <p>Our counsellors will be in touch with you. Your reward is applicable when you attend the event.</p>
+      <p class="small-print">Please keep your registration details handy at the event for verification.</p>
+      <button class="btn btn-primary" id="closeModal">Done</button>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
